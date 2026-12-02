@@ -3,31 +3,25 @@
 # separate terms of service, privacy policy, and support
 # documentation.
 
-# Sample workflow for building and deploying a Jekyll site to GitHub Pages
 name: Deploy Jekyll site to Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
+  pull_request:
+    branches: ["main"]
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Build job
   build:
     runs-on: ubuntu-latest
     steps:
@@ -37,26 +31,32 @@ jobs:
         # https://github.com/ruby/setup-ruby/releases/tag/v1.346.0
         uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4
         with:
-          # ruby-version: '3.1' # Not needed with a .ruby-version file
-          bundler-cache: true # runs 'bundle install' and caches installed gems automatically
-          cache-version: 0 # Increment this number if you need to re-download cached gems
+          bundler-cache: true
+          cache-version: 0
       - name: Setup Pages
         id: pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
       - name: Build with Jekyll
-        # Outputs to the './_site' directory by default
         run: |
           ruby -e "puts '=== Ruby YJIT: ' + (defined?(RubyVM::YJIT) && RubyVM::YJIT.enabled? ? 'enabled' : 'disabled') + ' ==='"
-          bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+          BASE_PATH="${{ steps.pages.outputs.base_path }}"
+          bundle exec jekyll build ${BASE_PATH:+--baseurl "$BASE_PATH"}
         env:
           JEKYLL_ENV: production
           RUBYOPT: "--yjit"
+      - name: Verify build output
+        run: |
+          test -s _site/index.html
+          test -s _site/assets/core.css
+          test -s _site/assets/search/metadata.json
+          test -s _site/feed.xml
       - name: Upload artifact
-        # Automatically uploads an artifact from the './_site' directory by default
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
 
-  # Deployment job
   deploy:
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
