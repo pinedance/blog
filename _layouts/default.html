@@ -7,22 +7,23 @@ layout: compress
 
 <head>
 	{% include head.html %}
-	<link rel="stylesheet" href="{{ site.baseurl }}/assets/search/search.css">
 	{% seo %}
 </head>
 
 <body>
 
+	<a class="skip-link" href="#main-content">본문으로 바로가기</a>
+
 	{% include header.html %}
 
-	<main>
+	<main id="main-content">
 		{{ content | replace: '&#8617;', '&#8617;&#xfe0e;' }}
 	</main>
 
 	{% if page.path contains '_posts' %}
 
 	{% if content contains 'reversefootnote' %}
-	<aside class="note"></aside>
+	<aside class="note" role="dialog" aria-label="각주"></aside>
 	<script defer src="{{ '/assets/footnotes.js' | relative_url }}"></script>
 	{% endif %}
 

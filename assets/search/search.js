@@ -121,6 +121,7 @@
     li.textContent = message;
     searchResults.replaceChildren(li);
     searchResults.style.display = 'block';
+    searchInput.setAttribute('aria-expanded', 'true');
   }
 
   function renderResults(items) {
@@ -149,10 +150,12 @@
 
     searchResults.replaceChildren(fragment);
     searchResults.style.display = 'block';
+    searchInput.setAttribute('aria-expanded', 'true');
   }
 
   function hideResults() {
     searchResults.style.display = 'none';
+    searchInput.setAttribute('aria-expanded', 'false');
   }
 
   function clearSearch() {

@@ -18,6 +18,7 @@
     popup.classList.remove('shown');
     if (activeTrigger) {
       activeTrigger.classList.remove('open');
+      activeTrigger.setAttribute('aria-expanded', 'false');
       activeTrigger = null;
     }
   }
@@ -25,11 +26,13 @@
   function openNote(trigger) {
     if (activeTrigger && activeTrigger !== trigger) {
       activeTrigger.classList.remove('open');
+      activeTrigger.setAttribute('aria-expanded', 'false');
     }
 
     popup.innerHTML = trigger.getAttribute('data-note') || '';
     popup.classList.add('shown');
     trigger.classList.add('open');
+    trigger.setAttribute('aria-expanded', 'true');
     activeTrigger = trigger;
   }
 
@@ -56,6 +59,8 @@
     trigger.setAttribute('data-note', noteItem.innerHTML.trim());
     trigger.setAttribute('role', 'button');
     trigger.setAttribute('tabindex', '0');
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute('aria-label', '각주 ' + noteId);
     trigger.textContent = noteId;
 
     trigger.addEventListener('click', function (e) {

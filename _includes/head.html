@@ -6,11 +6,12 @@
 <meta name="google-site-verification" content="{{ site.google_verify }}">
 {% endif %}
 
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/assets/touch-icon.png' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/core.css' | relative_url }}">
 <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}" />
-<link rel="stylesheet" href="{{ '/assets/custom.css' | relative_url }}" />
 
 {% if jekyll.environment == 'production' %}
 {% if site.google_analytics %}
