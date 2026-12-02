@@ -1,0 +1,28 @@
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f7f8fa;
+  --color-surface-hover: #eef1f5;
+  --color-text: #1f2328;
+  --color-text-muted: #59636e;
+  --color-accent: #0969da;
+  --color-accent-hover: #0550ae;
+  --color-accent-soft: rgba(9, 105, 218, 0.14);
+  --color-border: #d8dee4;
+  --color-border-subtle: #eaeef2;
+  --color-code-text: #b91c1c;
+  --color-code-bg: #f3f4f6;
+  --color-mark-bg: #fef08a;
+
+  --shadow-sm: 0 1px 3px rgba(31, 35, 40, 0.06);
+  --shadow-md: 0 6px 20px rgba(31, 35, 40, 0.1);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  --content-max-width: 500px;
+
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}

@@ -2,5 +2,9 @@
 # Front matter comment to ensure Jekyll properly reads file.
 ---
 
-@use 'main';
+@use 'tokens';
+@use 'base';
+@use 'layout';
+@use 'components';
+@use 'search';
 @use 'syntax';
