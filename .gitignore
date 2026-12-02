@@ -1,5 +1,5 @@
 # Custom Jekyll configuration
-CLAUDE.md
+.agents/
 
 _site
 .sass-cache
