@@ -2,15 +2,36 @@
 layout: default
 ---
 
+{%- capture cat_entries -%}
+{%- for category in site.categories -%}
+  {%- assign cat_name = category | first -%}
+  {%- assign cat_posts = category | last | sort: "date" | reverse -%}
+  {%- assign latest_ts = cat_posts.first.date | date: "%Y%m%d%H%M%S" -%}
+  {%- unless forloop.first -%}###{%- endunless -%}
+  {{- latest_ts -}}|||{{- cat_name -}}
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign sorted_entries = cat_entries | split: "###" | sort | reverse -%}
+
 <section>
 
-{% for category in site.categories %}
-{% assign category_name = category | first %}
-{% assign category_posts = category | last %}
+	<nav class="category-jump" aria-label="카테고리 바로가기">
+	{% for entry in sorted_entries %}
+		{% assign parts = entry | split: "|||" %}
+		{% assign category_name = parts[1] %}
+		{% assign category_posts = site.categories[category_name] %}
+		<a class="category-jump-chip" href="#{{ category_name | slugify }}">{{ category_name }} <span class="chip-count">{{ category_posts | size }}</span></a>
+	{% endfor %}
+	</nav>
+
+{% for entry in sorted_entries %}
+{% assign parts = entry | split: "|||" %}
+{% assign category_name = parts[1] %}
+{% assign category_posts = site.categories[category_name] | sort: "date" | reverse %}
 
 <div class="row">
 
-	<h2 id="{{ category_name | slugify }}">{{ category_name | capitalize }}</h2>
+	<h2 id="{{ category_name | slugify }}">{{ category_name }}</h2>
 
 	<ul>
     {% for post in category_posts %}
