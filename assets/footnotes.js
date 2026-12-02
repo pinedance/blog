@@ -1,1 +1,100 @@
-"use strict";function _classCallCheck(e,t){if(!(e instanceof t))throw new TypeError("Cannot call a class as a function")}var _createClass=function(){function e(e,t){for(var n=0;n<t.length;n++){var o=t[n];o.enumerable=o.enumerable||!1,o.configurable=!0,"value"in o&&(o.writable=!0),Object.defineProperty(e,o.key,o)}}return function(t,n,o){return n&&e(t.prototype,n),o&&e(t,o),t}}(),Footnotes=function(){function e(){_classCallCheck(this,e);var t=document.getElementsByClassName("footnotes");if(t.length){for(var n=t[0].firstChild.childNodes,o=n.length;o--;){var s=n[o],a=s.getAttribute("id").slice(-1),i=document.getElementById("fnref:"+a);s.getElementsByClassName("reversefootnote")[0].remove(),this.spawnPlacebo(s,i,a)}this.popup=document.querySelector(".note")}}return _createClass(e,[{key:"openNote",value:function(e){var t=this.popup,n=t.classList.contains("shown");if(n){var o=document.querySelector("[data-note].open");this.closeNote(o)}document.body.addEventListener("click",function(){this.closeNote(e)}.bind(this)),t.innerHTML=e.getAttribute("data-note"),setTimeout(function(){t.className=t.className+" shown",t.addEventListener("click",function(e){e.stopPropagation()})},100),e.setAttribute("class","open")}},{key:"closeNote",value:function(e){this.popup.setAttribute("class","note"),e.removeAttribute("class"),document.body.onclick=null}},{key:"spawnPlacebo",value:function(e,t,n){var o=document.createElement("span"),s=e.firstChild.innerHTML,a=this;o.setAttribute("data-note",s),o.innerHTML=n,o.addEventListener("click",function(e){this.classList.contains("open")?a.closeNote(this):a.openNote(this,e),e.stopPropagation()}),t.parentNode.replaceChild(o,t)}}]),e}();new Footnotes;
+(function () {
+  'use strict';
+
+  var footnotesContainer = document.querySelector('.footnotes');
+  var popup = document.querySelector('.note');
+  if (!footnotesContainer || !popup) {
+    return;
+  }
+
+  var list = footnotesContainer.querySelector('ol');
+  if (!list) {
+    return;
+  }
+
+  var activeTrigger = null;
+
+  function closeNote() {
+    popup.classList.remove('shown');
+    if (activeTrigger) {
+      activeTrigger.classList.remove('open');
+      activeTrigger = null;
+    }
+  }
+
+  function openNote(trigger) {
+    if (activeTrigger && activeTrigger !== trigger) {
+      activeTrigger.classList.remove('open');
+    }
+
+    popup.innerHTML = trigger.getAttribute('data-note') || '';
+    popup.classList.add('shown');
+    trigger.classList.add('open');
+    activeTrigger = trigger;
+  }
+
+  var items = Array.prototype.slice.call(list.children);
+  for (var i = items.length - 1; i >= 0; i--) {
+    var noteItem = items[i];
+    var rawId = noteItem.getAttribute('id');
+    if (!rawId) {
+      continue;
+    }
+
+    var noteId = rawId.replace(/^fn:/, '');
+    var refLink = document.getElementById('fnref:' + noteId);
+    if (!refLink || !refLink.parentNode) {
+      continue;
+    }
+
+    var reverseLinks = noteItem.querySelectorAll('.reversefootnote');
+    for (var j = 0; j < reverseLinks.length; j++) {
+      reverseLinks[j].remove();
+    }
+
+    var trigger = document.createElement('span');
+    trigger.setAttribute('data-note', noteItem.innerHTML.trim());
+    trigger.setAttribute('role', 'button');
+    trigger.setAttribute('tabindex', '0');
+    trigger.textContent = noteId;
+
+    trigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (this.classList.contains('open')) {
+        closeNote();
+      } else {
+        openNote(this);
+      }
+    });
+
+    trigger.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        if (this.classList.contains('open')) {
+          closeNote();
+        } else {
+          openNote(this);
+        }
+      }
+    });
+
+    refLink.parentNode.replaceChild(trigger, refLink);
+  }
+
+  popup.addEventListener('click', function (e) {
+    e.stopPropagation();
+  });
+
+  document.addEventListener('click', function () {
+    if (activeTrigger) {
+      closeNote();
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.keyCode === 27) && activeTrigger) {
+      closeNote();
+    }
+  });
+})();
