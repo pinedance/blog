@@ -8,6 +8,7 @@
 # Site Info
 title:              "지금의 흔적"
 description:        "생각격리실. 머리 속에 떠오르는 생각들, 피할 수 없었던 삽질들을 잊지 않도록 기록해 둔다."
+lang:               ko_KR
 #google_verify:      epFgX0s_0RM3CdjwFcsewfXzPov2g8s9ZBOLyaIUH-o # Put your Google Verification here
 google_analytics:   G-171HXRTBCJ # Put your Google Analytics code
 # url: "{{ site.baseurl }}" # the base hostname & protocol for your site
@@ -47,7 +48,7 @@ sass:
 
 # Other Params
 include:            [ "robots.txt" ]
-exclude:            [ "LICENSE", "README.md", "CNAME", "vendor", "Gemfile" ]
+exclude:            [ ".agents", "LICENSE", "README.md", "CNAME", "vendor", "Gemfile", "Gemfile.lock" ]
 
 ## https://help.github.com/articles/search-engine-optimization-for-github-pages/
 plugins:
@@ -67,7 +68,7 @@ jekyll-archives:
 
 compress_html:
     clippings:      all
-    ingore:
+    ignore:
         envs:       [ "test" ]
 
 defaults:

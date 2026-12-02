@@ -9,7 +9,8 @@ permalink: /tags/
     <h2>All Tags</h2>
     <div class="tag-cloud">
       {% for tag in site.tags %}
-        <a href="/tags/{{ tag | first | slugify }}/">{{ tag | first }}</a>
+        {% assign tag_slug = tag | first | slugify %}
+        <a href="{{ '/tags/' | append: tag_slug | append: '/' | relative_url }}">{{ tag | first }}</a>
       {% endfor %}
     </div>
   </div>

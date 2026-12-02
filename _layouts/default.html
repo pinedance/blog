@@ -3,7 +3,7 @@ layout: compress
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 
 <head>
 	{% include head.html %}
@@ -23,24 +23,12 @@ layout: compress
 
 	{% if content contains 'reversefootnote' %}
 	<aside class="note"></aside>
-	<script async src="{{site.baseurl}}/assets/footnotes.js"></script>
+	<script defer src="{{ '/assets/footnotes.js' | relative_url }}"></script>
 	{% endif %}
 
 	{% endif %}
 
-	<script src="{{ site.baseurl }}/assets/custom.js"></script>
-	<script src="{{ site.baseurl }}/assets/prism.js"></script>
-	<script src="{{ site.baseurl }}/assets/search/lunr/lunr.min.js"></script>
-	<!-- <script src="{{ site.baseurl }}/assets/search/lunr/lunr.stemmer.support.js"></script> -->
-	<!-- <script src="{{ site.baseurl }}/assets/search/lunr/lunr.multi.js"></script> -->
-	<!-- <script src="{{ site.baseurl }}/assets/search/lunr/tinyseg.js"></script> -->
-	<!-- <script src="{{ site.baseurl }}/assets/search/lunr/wordcut.js"></script> -->
-	<!-- <script src="{{ site.baseurl }}/assets/search/lunr/lunr.ko.js"></script> -->
-	<!-- <script src="{{ site.baseurl }}/assets/search/lunr/lunr.ja.js"></script> -->
-	<!-- <script src="{{ site.baseurl }}/assets/search/lunr/lunr.zh.js"></script> -->
-	<script src="{{ site.baseurl }}/assets/search/lunr/lunr.ngram.js"></script>
-	<script src="{{ site.baseurl }}/assets/search/metadata.js"></script>
-	<script src="{{ site.baseurl }}/assets/search/search.js"></script>
+	<script id="blog-search-script" defer src="{{ '/assets/search/search.js' | relative_url }}" data-baseurl="{{ site.baseurl }}"></script>
 
 	{% if page.use_math %}
 	{% include _mathjax_support.html %}

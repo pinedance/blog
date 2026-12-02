@@ -5,29 +5,27 @@ layout: default
 <section>
 
 {% for category in site.categories %}
+{% assign category_name = category | first %}
+{% assign category_posts = category | last %}
 
 <div class="row">
 
-	<h2 id="#{{ category | first | capitalize }}">{{ category | first | capitalize }}</h2>
-
-    {% for posts in category %}
+	<h2 id="{{ category_name | slugify }}">{{ category_name | capitalize }}</h2>
 
 	<ul>
-    {% for post in posts %}
+    {% for post in category_posts %}
 
 		<li>
 			<div class="post-date">
 				<span>{{ post.date | date: "%Y %m %d" }}</span>
 			</div>
 			<div class="title">
-				<a href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
+				<a href="{{ post.url | relative_url }}">{{ post.title }}</a>
 			</div>
 		</li>
 
     {% endfor %}
 	</ul>
-
-    {% endfor %}
 
 </div>
 
