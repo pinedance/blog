@@ -15,9 +15,23 @@ layout: default
 	<header class="post-header">
 		<h1>{{ page.title }}</h1>
 		<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+		{% if page.categories.size > 0 or page.tags.size > 0 %}
+		<div class="post-meta">
+			{% for cat in page.categories %}
+				{% assign cat_slug = cat | slugify %}
+				<a class="meta-badge meta-category" href="{{ '/categories/' | append: cat_slug | append: '/' | relative_url }}">{{ cat }}</a>
+			{% endfor %}
+			{% for tag in page.tags %}
+				{% assign tag_slug = tag | slugify %}
+				<a class="meta-badge meta-tag" href="{{ '/tags/' | append: tag_slug | append: '/' | relative_url }}">#{{ tag }}</a>
+			{% endfor %}
+		</div>
+		{% endif %}
 	</header>
 
 	<div class="divider"></div>
+
+	<nav class="post-toc" id="post-toc" aria-label="목차" hidden></nav>
 
 	{{ content }}
 
@@ -37,6 +51,23 @@ layout: default
 		<img alt="Share on LinkedIn" class="footer-icon" src="{{ '/assets/img/socialSharing/linkedin.png' | relative_url }}">
 	</a>
 </div>
+
+{% if page.previous or page.next %}
+<nav class="post-nav" aria-label="이전 및 다음 글">
+	{% if page.previous %}
+	<a class="post-nav-link post-nav-prev" href="{{ page.previous.url | relative_url }}">
+		<span class="post-nav-label">이전 글</span>
+		<span class="post-nav-title">{{ page.previous.title }}</span>
+	</a>
+	{% endif %}
+	{% if page.next %}
+	<a class="post-nav-link post-nav-next" href="{{ page.next.url | relative_url }}">
+		<span class="post-nav-label">다음 글</span>
+		<span class="post-nav-title">{{ page.next.title }}</span>
+	</a>
+	{% endif %}
+</nav>
+{% endif %}
 
 <div class="back">
 	<a href="{{ '/' | relative_url }}">Back</a>
